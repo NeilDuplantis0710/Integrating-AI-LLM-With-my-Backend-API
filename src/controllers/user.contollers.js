@@ -16,7 +16,7 @@ const chat = asyncHandler(async (req, res) => {
 
     const gemini = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
     const interaction = await gemini.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-3.5-flash-lite",
         input: message.trim(),
     })
 
