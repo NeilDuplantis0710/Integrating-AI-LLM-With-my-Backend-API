@@ -12,9 +12,11 @@ app.use(cookieParser())
 //routes import
 
 import chatToLLM from './routes/user.routes.js'
+import movieSearch from './routes/user.routes.js'
 
 //routes declaration
 app.use("/api/v1/users", chatToLLM)
+app.use("/api/v1/users", movieSearch)
 
 
 //https://localhost:8000/api/v1/users/registerUser

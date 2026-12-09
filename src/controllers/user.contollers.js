@@ -30,4 +30,19 @@ const chat = asyncHandler(async (req, res) => {
         .json(new apiResponse(200, { reply }, "Chat response"))
 })
 
-export { chat }
+const movieSearch = asyncHandler(async(req,res) => {
+    const {Nameofthemovie} = req.body
+
+    if(!Nameofthemovie || typeof Nameofthemovie !== "string" || !Nameofthemovie.trim()){
+        throw new ApiError(400, "Movie name is required")
+    }
+    const url = `https://www.omdbapi.com/?apikey=${process.env.MOVIE_DATABASE_API_KEY }&t=${encodeURIComponent(Nameofthemovie)}`
+    const r = await fetch(url)
+    const data = await r.json()
+    if(!data || data.Response === "False"){
+        throw new ApiError(404, "Movie not found")
+    }
+    return res.status(200).json(new apiResponse(200, data, "Movie search response"))
+})
+
+export { chat, movieSearch }
