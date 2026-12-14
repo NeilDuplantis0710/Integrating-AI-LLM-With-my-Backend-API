@@ -21,6 +21,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "ioredis": "^6.1.1",
+    "langchain": "^1.6.11",
     "mongoose": "^9.9.0",
     "mongoose-aggregate-paginate-v2": "^1.1.4"
   },
