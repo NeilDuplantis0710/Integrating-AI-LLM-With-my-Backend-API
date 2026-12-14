@@ -3,6 +3,10 @@ import { ApiError } from "../utils/ApiError.js"
 import { GoogleGenAI } from "@google/genai"
 import { apiResponse } from "../utils/ApiResponse.js"
 
+const AI = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+})
+
 const chat = asyncHandler(async (req, res) => {
     const { message } = req.body
 
@@ -42,7 +46,14 @@ const movieSearch = asyncHandler(async(req,res) => {
     if(!data || data.Response === "False"){
         throw new ApiError(404, "Movie not found")
     }
-    return res.status(200).json(new apiResponse(200, data, "Movie search response"))
+
+    const similarMovies = await AI.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: `Find similar movies to ${Nameofthemovie} and provide a brief description for each.`,
+    })
+
+    return res.status(200).json(new apiResponse(200, { ...data, similarMovies: similarMovies.text }, "Movie search response"))
+
 })
 
 export { chat, movieSearch }
