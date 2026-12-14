@@ -13,7 +13,7 @@ app.use(cookieParser())
 import routes from './routes/user.routes.js'
 
 //routes declaration
-app.use("/api/v1/users", routes)
+app.use("/api/v1/movies", routes)
 app.use("/api/v1/chatToLLM", routes)
 
 
