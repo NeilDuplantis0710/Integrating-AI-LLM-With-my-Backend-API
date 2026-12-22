@@ -56,4 +56,14 @@ const movieSearch = asyncHandler(async(req,res) => {
 
 })
 
-export { chat, movieSearch }
+const signUp = asyncHandler(async (req,res) => {
+
+    const { username, email, displayName, phoneNumber, password, role } = req.body
+
+    if(!username || !email || !displayName || !password) {
+        throw new ApiError(400, "Missing required fields")
+    }
+
+})
+
+export { chat, movieSearch, signUp }
