@@ -11,8 +11,8 @@ services:
     environment:
       PORT: 8001
       REDIS_URL: redis://redis:6379
-      DB_NAME: ${DB_NAME:-blog_app}
-      MONGO_URI: mongodb://mongo:27017/${DB_NAME:-blog_app}
+      DB_NAME: ${DB_NAME:-movie_recommendations}
+      MONGO_URI: ${MONGO_URI}
     command: npm run dev
     volumes: 
       - .:/app
