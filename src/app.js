@@ -15,6 +15,7 @@ import routes from './routes/user.routes.js'
 //routes declaration
 app.use("/api/v1/movies", routes)
 app.use("/api/v1/chatToLLM", routes)
+app.use("/api/v1/users", routes) 
 
 
 //https://localhost:8000/api/v1/users/registerUser
